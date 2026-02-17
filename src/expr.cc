@@ -221,7 +221,7 @@ void merged_expr_t::check_expression_for_recursion(const string& expr) {
     // amount -> t -> display_amount -> amount_expr -> amount (infinite loop)
     if (expr == "t") {
       throw_(std::runtime_error,
-             _("Using 't' in --amount expression would create circular reference"));
+             _("Using t in --amount expression would create circular reference"));
     }
   }
   if (term == "total_expr" || term == "display_total") {
@@ -229,7 +229,7 @@ void merged_expr_t::check_expression_for_recursion(const string& expr) {
     // total -> T -> display_total -> total_expr -> total (infinite loop)
     if (expr == "T") {
       throw_(std::runtime_error,
-             _("Using 'T' in --total expression would create circular reference"));
+             _("Using T in --total expression would create circular reference"));
     }
   }
 }

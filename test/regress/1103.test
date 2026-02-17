@@ -4,5 +4,5 @@
 
 test -t 't' reg -> 1
 __ERROR__
-Error: Using 't' in --amount expression would create circular reference
+Error: Using t in --amount expression would create circular reference
 end test
