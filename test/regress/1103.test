@@ -4,5 +4,6 @@
 
 test -t 't' reg -> 1
 __ERROR__
+While parsing option '-t'
 Error: Using t in --amount expression would create circular reference
 end test
