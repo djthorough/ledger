@@ -163,12 +163,15 @@ public:
   void set_merge_operator(const string& merge_op) { merge_operator = merge_op; }
 
   bool check_for_single_identifier(const string& expr);
+  void check_expression_for_recursion(const string& expr);
 
   void prepend(const string& expr) {
+    check_expression_for_recursion(expr);
     if (!check_for_single_identifier(expr))
       exprs.push_front(expr);
   }
   void append(const string& expr) {
+    check_expression_for_recursion(expr);
     if (!check_for_single_identifier(expr))
       exprs.push_back(expr);
   }

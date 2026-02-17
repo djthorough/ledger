@@ -212,10 +212,32 @@ void expr_t::dump(std::ostream& out) const {
     ptr->dump(out, 0);
 }
 
+void merged_expr_t::check_expression_for_recursion(const string& expr) {
+  // Check for expressions that would cause circular dependencies.
+  // The term "amount_expr" or "total_expr" cannot reference certain
+  // built-in functions that in turn reference these same terms.
+  if (term == "amount_expr" || term == "display_amount") {
+    // For amount-related expressions, 't' (display_amount) creates:
+    // amount -> t -> display_amount -> amount_expr -> amount (infinite loop)
+    if (expr == "t") {
+      throw_(std::runtime_error,
+             _("Using 't' in --amount expression would create circular reference"));
+    }
+  }
+  if (term == "total_expr" || term == "display_total") {
+    // For total-related expressions, 'T' (display_total) creates:
+    // total -> T -> display_total -> total_expr -> total (infinite loop)
+    if (expr == "T") {
+      throw_(std::runtime_error,
+             _("Using 'T' in --total expression would create circular reference"));
+    }
+  }
+}
+
 bool merged_expr_t::check_for_single_identifier(const string& expr) {
   bool single_identifier = true;
   for (const char* p = expr.c_str(); *p; ++p)
-    if (!std::isalnum(static_cast<unsigned char>(*p)) || *p == '_') {
+    if (!std::isalnum(static_cast<unsigned char>(*p)) && *p != '_') {
       single_identifier = false;
       break;
     }
